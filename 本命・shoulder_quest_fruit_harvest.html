@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f8ed">
+<title>Shoulder Quest｜フルーツ収穫の冒険</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:#253526;background:#f4f8ed;--green:#477b45;--mint:#e8f3df;--line:#d8e4d1;--orange:#efaa55}
+*{box-sizing:border-box}body{margin:0}header{padding:17px 4%;background:#fff;border-bottom:1px solid var(--line)}h1{font-size:1.45rem;margin:0;color:#315d36}header p{margin:5px 0 0;color:#667866;font-size:.9rem}.wrap{max-width:1120px;margin:auto;padding:15px}.notice{background:#fff5df;border:1px solid #ecd49b;border-radius:13px;padding:12px;margin-bottom:14px;line-height:1.55;font-size:.9rem}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 14px}nav button{background:#e4ecdf;color:#31543a;border:1px solid #d0dfca;min-height:52px;padding:9px 5px}nav button.active{background:#477b45;color:#fff;border-color:#477b45}
+.panel{display:none}.panel.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0;box-shadow:0 2px 8px #314b2410}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}.stage{position:relative;aspect-ratio:4/3;background:#17271c;border-radius:12px;overflow:hidden}.stage video,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scaleX(-1)}.stage canvas{pointer-events:none}.tag{position:absolute;top:8px;left:8px;background:#17271ddd;color:white;padding:5px 9px;border-radius:8px;font-size:.8rem;z-index:2}
+h2{font-size:1.15rem;margin:0 0 12px;color:#315d36}h3{font-size:1rem;margin:13px 0 7px;color:#456b42}p{line-height:1.55}.muted{color:#687968;font-size:.88rem}.field{margin:10px 0}label{display:block;font-weight:650;font-size:.9rem;margin-bottom:5px}select,input{width:100%;padding:10px;border:1px solid #bdcbb7;border-radius:9px;background:#fff;color:#253526;min-height:43px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 14px;min-height:44px;background:var(--green);color:#fff;font:inherit;font-weight:650}button.alt{background:#e7eee3;color:#31543a}button.stop{background:#a34343}button:disabled{opacity:.45}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.controls button{flex:1}.status{color:#477b45;font-weight:700}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}.metric{background:#f0f6eb;padding:11px;border-radius:10px}.metric small{display:block;color:#687968}.metric strong{font-size:1.6rem;font-variant-numeric:tabular-nums}.modehint{background:#f2f7ed;border-radius:10px;padding:10px;color:#536a50;font-size:.88rem}
+.gamebox{background:#f4f8ed;border:1px solid #dbe8d3;border-radius:13px;padding:12px}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:8px}.timer{font-size:1.65rem;font-weight:800;color:#315d36;font-variant-numeric:tabular-nums}.fruitbig{font-size:2rem}.bar{height:12px;background:#dce8d5;border-radius:20px;overflow:hidden;margin:8px 0}.bar>div{height:100%;width:0;background:#78a957;transition:width .1s}.scoreline{display:flex;justify-content:space-between;gap:8px;font-weight:700}.result{background:#fff8e8;border:1px solid #efd9a6;padding:13px;border-radius:12px;margin-top:10px}.rank{font-size:1.45rem;font-weight:800;color:#a66a21}.records{max-height:260px;overflow:auto}.record{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1e9;padding:9px 0;font-size:.86rem}.record b{white-space:nowrap}.hidden{display:none!important}.chart{width:100%;height:165px}.pill{display:inline-block;background:#e8f3df;color:#456b42;border-radius:30px;padding:4px 9px;font-size:.8rem}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}.empty{padding:18px;text-align:center;color:#748372;background:#f8faf6;border-radius:10px}footer{font-size:.8rem;color:#657565;line-height:1.6;margin:18px 2px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}@media(max-width:480px){.wrap{padding:9px}header{padding:14px 4%}nav{gap:5px}nav button{font-size:.78rem;min-height:55px}.card{padding:11px}.timer{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<header><h1>🍎 Shoulder Quest</h1><p>フルーツの森を冒険しながら、肩の動きを楽しく確認・練習しよう！</p></header>
+<main class="wrap">
+<div class="notice"><b>安全に遊ぶために：</b>痛みを我慢して腕を上げないでください。痛みが出る・強くなる場合はすぐに中止しましょう。目標角度や運動範囲は担当の医療従事者と相談して設定してください。必要に応じて座って行い、周囲に十分なスペースを確保してください。</div>
+<nav aria-label="モード切り替え">
+<button class="active" data-tab="measure">① 計測モード</button><button data-tab="rehab">② リハビリモード</button><button data-tab="recheck">③ 再評価モード</button><button data-tab="growth">④ 成長記録</button>
+</nav>
+<section id="measure" class="panel active">
+<div class="grid">
+<div class="card">
+<h2>📷 姿勢・肩の動きを確認</h2>
+<div class="stage"><video id="video" autoplay muted playsinline></video><canvas id="overlay"></canvas><span class="tag" id="viewLabel">カメラ停止中</span></div>
+<div class="controls"><button id="start">カメラを起動</button><button id="stop" class="alt" disabled>カメラを停止</button></div>
+<p id="status" class="status" aria-live="polite">待機中</p><p class="muted">初回起動時はインターネット接続が必要です。Safariでカメラの使用を許可してください。</p><p id="error" style="color:#a33c43;white-space:pre-wrap"></p>
+<div class="field"><label for="exercise">運動・撮影方向</label><select id="exercise"><option value="abd">肩関節外転（前額面・正面向き）</option><option value="flex">肩関節屈曲（矢状面・側面向き）</option></select></div>
+<div class="field" id="measureSideBox"><label for="measureSide">測定する側</label><select id="measureSide"><option value="left">左肩</option><option value="right">右肩</option></select></div>
+<p id="orientation" class="modehint">外転：正面から撮影し、両肩・両肘・両腰が映る位置に立ちます。</p>
+<div class="metrics"><div class="metric"><small>左肩 推定角度</small><strong id="leftAngle">--</strong> °</div><div class="metric"><small>右肩 推定角度</small><strong id="rightAngle">--</strong> °</div></div>
+<div class="controls"><button id="saveMeasure" class="alt" disabled>この値を記録</button><button id="resetMeasure" class="alt">表示リセット</button></div>
+<p class="muted">角度はカメラ画像上の肩・肘・腰の位置関係から算出する参考値です。真の関節可動域や臨床的なゴニオメーター測定値を保証するものではありません。</p>
+</div>
+<aside class="card">
+<h2>🌱 計測の設定</h2>
+<div class="field"><label for="affected">患側</label><select id="affected"><option value="left">左</option><option value="right">右</option></select></div>
+<div class="field"><label for="targetAngle">担当者と相談した目標角度（任意）</label><input id="targetAngle" type="number" min="1" max="180" placeholder="例：90"></div>
+<div class="modehint">外転は正面、屈曲は側面から撮影します。屈曲では測定する側の肩をカメラに向けてください。</div>
+<h3>最近の計測</h3><div id="recentMeasure" class="empty">まだ計測記録はありません。</div>
+</aside>
+</div>
+</section>
+<section id="rehab" class="panel">
+<div class="grid">
+<div class="card">
+<h2>🍓 フルーツ収穫チャレンジ</h2>
+<div class="stage"><video id="gameVideo" autoplay muted playsinline></video><canvas id="gameCanvas"></canvas><span class="tag" id="gameViewLabel">カメラ停止中</span></div>
+<div class="controls"><button id="gameCameraStart">カメラを起動</button><button id="gameCameraStop" class="alt" disabled>停止</button></div>
+<p id="gameCameraStatus" class="status">ゲーム用カメラ待機中</p><p id="gameError" style="color:#a33c43;white-space:pre-wrap"></p>
+<div class="gamebox">
+<div class="gamehead"><span><b>収穫タイム</b></span><span class="timer" id="timer">20.0秒</span></div>
+<div class="bar"><div id="timeBar"></div></div>
+<div class="scoreline"><span>🍎 収穫数：<b id="score">0</b> 個</span><span>連続収穫：<b id="combo">0</b></span></div>
+<p id="gameMessage" class="muted">設定を選んで「ゲーム開始」を押してください。</p>
+<div class="controls"><button id="playGame" disabled>20秒ゲーム開始</button><button id="endGame" class="stop" disabled>中断</button></div>
+<div id="gameResult" class="result hidden" aria-live="polite"></div>
+</div>
+</div>
+<aside class="card">
+<h2>🧺 収穫コースを選ぼう</h2>
+<div class="field"><label for="gameExercise">肩の運動</label><select id="gameExercise"><option value="abd">外転（前額面・正面向き）</option><option value="flex">屈曲（矢状面・側面向き）</option></select></div>
+<div class="field"><label for="fruitSide">フルーツが出現する画面</label><select id="fruitSide"><option value="right">画面の右半分だけ</option><option value="left">画面の左半分だけ</option></select></div>
+<div class="field"><label for="gameArm">収穫に使う手</label><select id="gameArm"><option value="right">右手首</option><option value="left">左手首</option></select></div>
+<div class="field"><label for="gameTarget">運動範囲の上限（任意・度）</label><input id="gameTarget" type="number" min="1" max="180" placeholder="担当者が設定した角度"></div>
+<div class="modehint" id="gameInstruction">正面向きで肩を外転し、指定した側に出るフルーツへ手首を近づけて収穫します。</div>
+<div class="twocol"><div class="metric"><small>今回の記録</small><strong id="lastScore">--</strong></div><div class="metric"><small>最高記録</small><strong id="bestScore">--</strong></div></div>
+<p class="muted">フルーツは指定した画面半分にだけ出現します。手首がフルーツに触れると収穫音が鳴ります。画面の左右はプレイヤーから見た表示上の左右です。</p>
+</aside>
+</div>
+</section>
+<section id="recheck" class="panel">
+<div class="grid">
+<div class="card"><h2>🔄 再評価</h2><p>初回・前回・今回の計測を、同じ運動・同じ側で比べます。</p>
+<div class="field"><label for="reExercise">比較する運動</label><select id="reExercise"><option value="abd">肩関節外転</option><option value="flex">肩関節屈曲</option></select></div>
+<div class="field"><label for="reSide">比較する側</label><select id="reSide"><option value="left">左</option><option value="right">右</option></select></div>
+<div class="metrics"><div class="metric"><small>初回</small><strong id="firstValue">--</strong> °</div><div class="metric"><small>前回</small><strong id="previousValue">--</strong> °</div><div class="metric"><small>最新</small><strong id="latestValue">--</strong> °</div><div class="metric"><small>初回からの差</small><strong id="changeValue">--</strong> °</div></div>
+<p id="recheckNote" class="modehint">計測記録が増えると、ここで変化を確認できます。</p></div>
+<div class="card"><h2>📈 計測の推移</h2><canvas id="reChart" class="chart" width="600" height="190"></canvas><p class="muted">撮影位置・姿勢・服装などの条件をできるだけそろえて比較してください。小さな差をそのまま改善・悪化と判断しないでください。</p></div>
+</div>
+</section>
+<section id="growth" class="panel">
+<div class="grid">
+<div class="card"><h2>🌳 あなたの成長記録</h2><div class="metrics"><div class="metric"><small>計測回数</small><strong id="measureCount">0</strong></div><div class="metric"><small>ゲーム挑戦回数</small><strong id="gameCount">0</strong></div><div class="metric"><small>累計収穫数</small><strong id="totalFruit">0</strong></div><div class="metric"><small>最高収穫数</small><strong id="topFruit">0</strong></div></div><h3>最近の記録</h3><div id="growthRecords" class="records"><div class="empty">記録はまだありません。</div></div></div>
+<div class="card"><h2>🍊 森のアルバム</h2><div id="fruitAlbum" class="empty">ゲームに挑戦すると、収穫したフルーツの記録がここに増えていきます。</div><div class="controls"><button id="exportCsv" class="alt">記録をCSV保存</button><button id="deleteRecords" class="alt">全記録を削除</button></div><p class="muted">記録はこのiPadのSafari内に保存されます。Webサイトデータの消去や端末変更で失われる場合があります。</p></div>
+</div>
+</section>
+<footer>Shoulder Quest 試作版。診断・治療判断や医療機器として使用するものではありません。映像はブラウザ内で解析し、アプリから画像を送信・保存しません。姿勢推定用のプログラムとモデルを外部配信元から読み込みます。実際の患者さんへの使用前に、担当医療従事者の管理下で安全性・操作性・測定精度を検証してください。</footer>
+</main>
+<script type="module">
+const $=id=>document.getElementById(id);
+const KEY='shoulder_quest_records_v2';
+let data={measurements:[],games:[]};try{data=JSON.parse(localStorage.getItem(KEY)||'{"measurements":[],"games":[]}')}catch{}
+const saveData=()=>localStorage.setItem(KEY,JSON.stringify(data));
+const fruits=['🍎','🍊','🍓','🍐','🍋','🍇','🍑','🍒','🥝','🍍'];
+const links=[[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24]];
+let pose=null,measureStream=null,gameStream=null,measureRunning=false,gameRunning=false,measureRAF=0,gameRAF=0,lastVideoTime=-1;
+let measureAngles={left:null,right:null},gameLandmarks=null,gameState=null,audioCtx=null;
+const visible=(l,i)=>!!l?.[i]&&Number.isFinite(l[i].x)&&Number.isFinite(l[i].y)&&(l[i].visibility??1)>.55;
+function shoulderAngle(l,s,e,h){if(![s,e,h].every(i=>visible(l,i)))return null;let ax=l[e].x-l[s].x,ay=l[e].y-l[s].y,tx=l[h].x-l[s].x,ty=l[h].y-l[s].y,A=Math.hypot(ax,ay),T=Math.hypot(tx,ty);if(A<.025||T<.04)return null;return Math.acos(Math.max(-1,Math.min(1,(ax*tx+ay*ty)/(A*T))))*180/Math.PI}
+async function loadPose(){if(pose)return;const base='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';const model='https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task';const {PoseLandmarker,FilesetResolver}=await import(base+'/vision_bundle.mjs');const fs=await FilesetResolver.forVisionTasks(base+'/wasm');let error;for(const delegate of ['GPU','CPU']){try{pose=await PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:model,delegate},runningMode:'VIDEO',numPoses:1});return}catch(e){error=e}}throw error}
+function cameraError(e){if(e.name==='NotAllowedError'||e.name==='PermissionDeniedError')return'SafariまたはiPadOSの設定でカメラへのアクセスを許可してください。';if(e.name==='NotFoundError')return'カメラが見つかりません。';return e.message||String(e)}
+function drawSkeleton(ctx,l,w,h){ctx.clearRect(0,0,w,h);if(!l)return;ctx.strokeStyle='#8ff0bd';ctx.lineWidth=Math.max(2,w/300);ctx.beginPath();for(const [a,b] of links)if(visible(l,a)&&visible(l,b)){ctx.moveTo((1-l[a].x)*w,l[a].y*h);ctx.lineTo((1-l[b].x)*w,l[b].y*h)}ctx.stroke();for(const i of [11,12,13,14,15,16,23,24])if(visible(l,i)){ctx.fillStyle='#fff';ctx.beginPath();ctx.arc((1-l[i].x)*w,l[i].y*h,5,0,Math.PI*2);ctx.fill()}}
+function updateMeasure(l){measureAngles.left=l?shoulderAngle(l,11,13,23):null;measureAngles.right=l?shoulderAngle(l,12,14,24):null;$('leftAngle').textContent=measureAngles.left===null?'--':Math.round(measureAngles.left);$('rightAngle').textContent=measureAngles.right===null?'--':Math.round(measureAngles.right);$('saveMeasure').disabled=!measureRunning||measureAngles[$('measureSide').value]===null}
+async function startMeasureCamera(){if(measureRunning)return;$('start').disabled=true;$('error').textContent='';try{if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('カメラ利用にはHTTPSで公開されたSafariが必要です。');$('status').textContent='カメラを準備しています';measureStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}});$('video').srcObject=measureStream;await $('video').play();$('status').textContent='姿勢推定を準備しています';await loadPose();measureRunning=true;$('stop').disabled=false;$('status').textContent='人物を探しています';$('viewLabel').textContent=$('exercise').value==='abd'?'正面撮影':'側面撮影';measureLoop()}catch(e){$('error').textContent=cameraError(e);$('status').textContent='起動できませんでした';if(measureStream)measureStream.getTracks().forEach(t=>t.stop());measureStream=null;$('video').srcObject=null;$('start').disabled=false}}
+function measureLoop(){if(!measureRunning)return;const video=$('video'),canvas=$('overlay'),ctx=canvas.getContext('2d');try{if(video.readyState>=2&&video.currentTime!==lastVideoTime){lastVideoTime=video.currentTime;if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth;canvas.height=video.videoHeight}const r=pose.detectForVideo(video,performance.now()),l=r.landmarks?.[0]||null;drawSkeleton(ctx,l,canvas.width,canvas.height);updateMeasure(l);$('status').textContent=l?'姿勢を認識中':'人物を探しています'} }catch(e){$('error').textContent='姿勢推定エラー：'+cameraError(e);stopMeasureCamera();return}measureRAF=requestAnimationFrame(measureLoop)}
+function stopMeasureCamera(){measureRunning=false;cancelAnimationFrame(measureRAF);if(measureStream)measureStream.getTracks().forEach(t=>t.stop());measureStream=null;$('video').pause();$('video').srcObject=null;$('overlay').getContext('2d').clearRect(0,0,$('overlay').width,$('overlay').height);$('stop').disabled=true;$('start').disabled=false;$('viewLabel').textContent='カメラ停止中';$('status').textContent='停止中';updateMeasure(null)}
+function addMeasurement(){const side=$('measureSide').value,angle=measureAngles[side];if(angle===null)return;data.measurements.push({date:new Date().toISOString(),exercise:$('exercise').value,side,angle:+angle.toFixed(1)});saveData();renderAll()}
+function gameDraw(){const video=$('gameVideo'),canvas=$('gameCanvas'),ctx=canvas.getContext('2d');if(canvas.width!==video.videoWidth||canvas.height!==video.videoHeight){canvas.width=video.videoWidth||640;canvas.height=video.videoHeight||480}ctx.clearRect(0,0,canvas.width,canvas.height);if(gameLandmarks)drawSkeleton(ctx,gameLandmarks,canvas.width,canvas.height);if(gameState?.active){const half=canvas.width/2;ctx.save();ctx.fillStyle='rgba(255,235,160,.12)';ctx.fillRect($('fruitSide').value==='left'?0:half,0,half,canvas.height);ctx.restore();for(const f of gameState.fruits){ctx.font=`${Math.max(28,canvas.width*.065)}px serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(f.emoji,f.x*canvas.width,f.y*canvas.height);ctx.beginPath();ctx.arc(f.x*canvas.width,f.y*canvas.height,Math.max(20,canvas.width*.045),0,Math.PI*2);ctx.strokeStyle='rgba(255,255,255,.6)';ctx.lineWidth=2;ctx.stroke()}}}
+async function startGameCamera(){if(gameRunning)return;$('gameError').textContent='';$('gameCameraStart').disabled=true;try{if(!isSecureContext||!navigator.mediaDevices?.getUserMedia)throw Error('カメラ利用にはHTTPSで公開されたSafariが必要です。');gameStream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:24,max:30}}});$('gameVideo').srcObject=gameStream;await $('gameVideo').play();$('gameCameraStatus').textContent='姿勢推定を準備しています';await loadPose();gameRunning=true;$('gameCameraStop').disabled=false;$('playGame').disabled=false;$('gameCameraStatus').textContent='準備OK！';$('gameViewLabel').textContent=$('gameExercise').value==='abd'?'正面撮影':'側面撮影';gameLoop()}catch(e){$('gameError').textContent=cameraError(e);$('gameCameraStatus').textContent='起動できませんでした';if(gameStream)gameStream.getTracks().forEach(t=>t.stop());gameStream=null;$('gameVideo').srcObject=null;$('gameCameraStart').disabled=false}}
+function gameLoop(){if(!gameRunning)return;const video=$('gameVideo');try{if(video.readyState>=2){const r=pose.detectForVideo(video,performance.now());gameLandmarks=r.landmarks?.[0]||null;if(gameState?.active)checkFruitHits()}gameDraw()}catch(e){$('gameError').textContent='姿勢推定エラー：'+cameraError(e);stopGameCamera();return}gameRAF=requestAnimationFrame(gameLoop)}
+function soundHit(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();const t=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='triangle';osc.frequency.setValueAtTime(240,t);osc.frequency.exponentialRampToValueAtTime(105,t+.12);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.22,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+.16);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+.17)}catch(e){}}
+function spawnFruit(){const left=$('fruitSide').value==='left',lo=left?.08:.56,hi=left?.44:.92;return{emoji:fruits[Math.floor(Math.random()*fruits.length)],x:lo+Math.random()*(hi-lo),y:.18+Math.random()*.65,life:performance.now()+4500}}
+function wristPoint(l,which){const idx=which==='left'?15:16;if(!visible(l,idx))return null;return{x:1-l[idx].x,y:l[idx].y}}
+function checkFruitHits(){if(!gameState?.active||!gameLandmarks)return;const wrist=wristPoint(gameLandmarks,$('gameArm').value);if(!wrist)return;const now=performance.now();gameState.fruits=gameState.fruits.filter(f=>{const d=Math.hypot((wrist.x-f.x)*1.2,wrist.y-f.y);if(d<.095){gameState.score++;gameState.combo++;$('score').textContent=gameState.score;$('combo').textContent=gameState.combo;soundHit();$('gameMessage').textContent='ムギュッ！ '+f.emoji+' を収穫！';return false}if(f.life<now)return false;return true});if(now-gameState.lastSpawn>850&&gameState.fruits.length<4){gameState.fruits.push(spawnFruit());gameState.lastSpawn=now}}
+function rankFor(n){if(n<=5)return'森のたね';if(n<=10)return'若葉ハンター';if(n<=15)return'フルーツ名人';if(n<=20)return'森の達人';return'伝説の収穫王'}
+function startHarvest(){if(!gameRunning||gameState?.active)return;const limit=Number($('gameTarget').value);if($('gameTarget').value&&(!Number.isFinite(limit)||limit<1||limit>180)){ $('gameMessage').textContent='運動範囲の上限は1〜180度で入力してください。';return}
+gameState={active:true,score:0,combo:0,fruits:[],lastSpawn:0,endAt:performance.now()+20000,startedAt:Date.now()};$('score').textContent='0';$('combo').textContent='0';$('timer').textContent='20.0秒';$('timeBar').style.width='100%';$('gameResult').classList.add('hidden');$('playGame').disabled=true;$('endGame').disabled=false;$('gameMessage').textContent='手首をフルーツに近づけて収穫しよう！';for(let i=0;i<3;i++)gameState.fruits.push(spawnFruit());tickTimer()}
+function tickTimer(){if(!gameState?.active)return;const remain=Math.max(0,gameState.endAt-performance.now());$('timer').textContent=(remain/1000).toFixed(1)+'秒';$('timeBar').style.width=(remain/200)+'%';if(remain<=0){finishHarvest();return}gameState.timerRAF=requestAnimationFrame(tickTimer)}
+function finishHarvest(){if(!gameState?.active)return;gameState.active=false;cancelAnimationFrame(gameState.timerRAF);const score=gameState.score,rank=rankFor(score),record={date:new Date().toISOString(),exercise:$('gameExercise').value,side:$('fruitSide').value,arm:$('gameArm').value,score,rank,duration:20};data.games.push(record);saveData();$('timer').textContent='終了！';$('timeBar').style.width='0%';$('playGame').disabled=false;$('endGame').disabled=true;$('gameMessage').textContent='チャレンジ終了！お疲れさまでした。';$('gameResult').classList.remove('hidden');$('gameResult').innerHTML=`<div class="rank">🏆 ${rank}</div><p><b>${score}個</b> のフルーツを収穫！</p><p class="muted">今回の記録を成長記録に保存しました。</p>`;renderAll()}
+function stopHarvest(){if(gameState?.active){gameState.active=false;cancelAnimationFrame(gameState.timerRAF);$('playGame').disabled=false;$('endGame').disabled=true;$('timer').textContent='中断';$('gameMessage').textContent='ゲームを中断しました。中断記録はスコアに保存されません。'}}
+function stopGameCamera(){stopHarvest();gameRunning=false;cancelAnimationFrame(gameRAF);if(gameStream)gameStream.getTracks().forEach(t=>t.stop());gameStream=null;$('gameVideo').pause();$('gameVideo').srcObject=null;$('gameCanvas').getContext('2d').clearRect(0,0,$('gameCanvas').width,$('gameCanvas').height);$('gameCameraStop').disabled=true;$('gameCameraStart').disabled=false;$('playGame').disabled=true;$('gameCameraStatus').textContent='停止中';$('gameViewLabel').textContent='カメラ停止中'}
+function renderRecent(){const el=$('recentMeasure');const a=data.measurements.slice(-1)[0];el.textContent=a?`${new Date(a.date).toLocaleString('ja-JP')}｜${a.exercise==='abd'?'外転':'屈曲'}・${a.side==='left'?'左':'右'}｜${a.angle}°`:'まだ計測記録はありません。'}
+function drawChart(){const cv=$('reChart'),g=cv.getContext('2d'),w=cv.width,h=cv.height;g.clearRect(0,0,w,h);const a=data.measurements.filter(r=>r.exercise===$('reExercise').value&&r.side===$('reSide').value);g.strokeStyle='#dce8d5';for(let i=0;i<5;i++){g.beginPath();g.moveTo(35,12+i*40);g.lineTo(w-12,12+i*40);g.stroke()}if(!a.length){g.fillStyle='#71816f';g.font='16px sans-serif';g.fillText('比較できる記録がありません',65,100);return}const max=Math.max(90,...a.map(x=>x.angle));g.strokeStyle='#477b45';g.lineWidth=3;g.beginPath();a.forEach((r,i)=>{const x=40+(a.length===1?0:i*(w-65)/(a.length-1)),y=12+(max-r.angle)/max*160;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();a.forEach((r,i)=>{const x=40+(a.length===1?0:i*(w-65)/(a.length-1)),y=12+(max-r.angle)/max*160;g.fillStyle='#477b45';g.beginPath();g.arc(x,y,4,0,7);g.fill()})}
+function renderRecheck(){const a=data.measurements.filter(r=>r.exercise===$('reExercise').value&&r.side===$('reSide').value);const first=a[0],prev=a.length>1?a[a.length-2]:null,last=a[a.length-1];$('firstValue').textContent=first?Math.round(first.angle):'--';$('previousValue').textContent=prev?Math.round(prev.angle):'--';$('latestValue').textContent=last?Math.round(last.angle):'--';$('changeValue').textContent=first&&last?((last.angle-first.angle)>0?'+':'')+Math.round(last.angle-first.angle):'--';$('recheckNote').textContent=a.length>=2?'同じ条件で記録された値の推移です。撮影条件の違いや推定誤差も考慮して解釈してください。':'比較には同じ運動・同じ側の計測記録が2回以上必要です。';drawChart()}
+function renderGrowth(){const m=data.measurements,g=data.games;$('measureCount').textContent=m.length;$('gameCount').textContent=g.length;$('totalFruit').textContent=g.reduce((s,x)=>s+x.score,0);$('topFruit').textContent=g.length?Math.max(...g.map(x=>x.score)):0;const all=[...m.map(x=>({...x,type:'measure'})),...g.map(x=>({...x,type:'game'}))].sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,30);const box=$('growthRecords');box.replaceChildren();if(!all.length){box.innerHTML='<div class="empty">記録はまだありません。</div>'}all.forEach(r=>{const d=document.createElement('div');d.className='record';const s=document.createElement('span');s.textContent=new Date(r.date).toLocaleString('ja-JP')+'｜'+(r.type==='measure'?`${r.exercise==='abd'?'外転':'屈曲'} ${r.side==='left'?'左':'右'} 計測`:`収穫ゲーム ${r.rank}`);const b=document.createElement('b');b.textContent=r.type==='measure'?r.angle+'°':r.score+'個';d.append(s,b);box.append(d)});$('fruitAlbum').textContent=g.length?g.slice(-8).map(x=>`${x.score}個 ${x.rank}`).join('　／　'):'ゲームに挑戦すると、収穫したフルーツの記録がここに増えていきます。'}
+function renderAll(){renderRecent();renderRecheck();renderGrowth();const g=data.games.slice(-1)[0];$('lastScore').textContent=g?g.score+'個':'--';$('bestScore').textContent=data.games.length?Math.max(...data.games.map(x=>x.score))+'個':'--'}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.tab));if(b.dataset.tab==='recheck')renderRecheck();if(b.dataset.tab==='growth')renderGrowth()}));
+$('start').onclick=startMeasureCamera;$('stop').onclick=stopMeasureCamera;$('saveMeasure').onclick=addMeasurement;$('resetMeasure').onclick=()=>updateMeasure(null);
+$('exercise').onchange=()=>{$('orientation').textContent=$('exercise').value==='abd'?'外転：正面から撮影し、両肩・両肘・両腰が映る位置に立ちます。':'屈曲：側面から撮影し、測定する側の肩をカメラに向けます。';$('viewLabel').textContent=measureRunning?($('exercise').value==='abd'?'正面撮影':'側面撮影'):'カメラ停止中'};
+$('measureSide').onchange=()=>{$('saveMeasure').disabled=!measureRunning||measureAngles[$('measureSide').value]===null};
+$('gameCameraStart').onclick=startGameCamera;$('gameCameraStop').onclick=stopGameCamera;$('playGame').onclick=startHarvest;$('endGame').onclick=stopHarvest;
+$('gameExercise').onchange=()=>{$('gameViewLabel').textContent=gameRunning?($('gameExercise').value==='abd'?'正面撮影':'側面撮影'):'カメラ停止中';$('gameInstruction').textContent=$('gameExercise').value==='abd'?'正面向きで肩を外転し、指定した側に出るフルーツへ手首を近づけて収穫します。':'側面向きで肩を屈曲し、指定した側に出るフルーツへ手首を近づけて収穫します。'};
+$('reExercise').onchange=renderRecheck;$('reSide').onchange=renderRecheck;
+$('exportCsv').onclick=()=>{if(!data.measurements.length&&!data.games.length){alert('記録がありません');return}const rows=[['種類','日時','運動','側・出現位置','角度','収穫数','ランク'],...data.measurements.map(r=>['計測',new Date(r.date).toLocaleString('ja-JP'),r.exercise==='abd'?'外転':'屈曲',r.side==='left'?'左':'右',r.angle,'','']),...data.games.map(r=>['ゲーム',new Date(r.date).toLocaleString('ja-JP'),r.exercise==='abd'?'外転':'屈曲',r.side==='left'?'画面左':'画面右','',r.score,r.rank])];const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='shoulder_quest_records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)};
+$('deleteRecords').onclick=()=>{if(confirm('計測・ゲームの全記録を削除しますか？')){data={measurements:[],games:[]};saveData();renderAll()}};
+window.addEventListener('pagehide',()=>{if(measureStream)measureStream.getTracks().forEach(t=>t.stop());if(gameStream)gameStream.getTracks().forEach(t=>t.stop())});
+renderAll();
+</script>
+</body></html>
